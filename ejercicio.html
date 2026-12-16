@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Rutina</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Link para volver a la lista del día, nombre del ejercicio y su tipo -->
+  <header class="encabezado">
+    <a id="volver" href="index.html" class="volver">← Volver</a>
+    <h1 id="titulo-ejercicio"></h1>
+    <p id="subtitulo-ejercicio" class="subtitulo"></p>
+  </header>
+
+  <main>
+    <!-- Lo que hiciste la última vez: ejercicio.js lo dibuja acá -->
+    <h2 class="seccion-titulo">Última vez</h2>
+    <div id="ultima"></div>
+
+    <!-- Formulario de hoy: ejercicio.js arma los campos según el tipo de ejercicio -->
+    <h2 class="seccion-titulo">Hoy</h2>
+    <form id="form-registro" class="form-registro">
+      <div id="campos"></div>
+      <button type="button" id="boton-serie" class="boton-secundario">+ Agregar serie</button>
+      <textarea id="nota" rows="3" placeholder="Notas (dolor, técnica, sensaciones...)"></textarea>
+      <button type="submit" class="boton-guardar">Guardar entrenamiento</button>
+    </form>
+
+    <!-- Entrenamientos anteriores -->
+    <h2 class="seccion-titulo">Historial</h2>
+    <div id="historial"></div>
+  </main>
+
+  <!-- Scripts: almacen.js primero porque ejercicio.js lo usa -->
+  <script src="js/almacen.js"></script>
+  <script src="js/ejercicio.js"></script>
+</body>
+</html>

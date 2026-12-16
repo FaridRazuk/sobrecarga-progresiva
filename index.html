@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Rutina</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Título de la pantalla -->
+  <header class="encabezado">
+    <h1>¿Qué toca hoy?</h1>
+  </header>
+
+  <main>
+    <!-- Contenedor vacío: inicio.js lo llena con una tarjeta por cada día -->
+    <section id="tarjetas" class="tarjetas"></section>
+
+    <!-- Botón que lleva a la pantalla de progreso -->
+    <a href="progreso.html" class="boton-progreso">Ver mi progreso</a>
+  </main>
+
+  <!-- Scripts: almacen.js va primero porque inicio.js lo usa -->
+  <script src="js/almacen.js"></script>
+  <script src="js/inicio.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Rutina</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Link para volver al inicio y título de la pantalla -->
+  <header class="encabezado">
+    <a href="index.html" class="volver">← Volver</a>
+    <h1>Mi progreso</h1>
+  </header>
+
+  <main>
+    <!-- Contenedor vacío: progreso.js dibuja acá un gráfico por cada ejercicio principal -->
+    <div id="graficos"></div>
+  </main>
+
+  <!-- Chart.js: la librería que dibuja los gráficos. Va antes de nuestros scripts porque progreso.js la usa -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+  <script src="js/almacen.js"></script>
+  <script src="js/progreso.js"></script>
+</body>
+</html>

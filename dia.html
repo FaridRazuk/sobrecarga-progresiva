@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Rutina</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Link para volver al inicio y título del día (dia.js escribe el nombre) -->
+  <header class="encabezado">
+    <a href="index.html" class="volver">← Volver</a>
+    <h1 id="titulo-dia"></h1>
+  </header>
+
+  <main>
+    <!-- Ejercicio principal: dia.js lo dibuja acá -->
+    <h2 class="seccion-titulo">Principal</h2>
+    <div id="principal"></div>
+
+    <!-- Ejercicios secundarios: dia.js dibuja la lista acá -->
+    <h2 class="seccion-titulo">Secundarios</h2>
+    <div id="lista-secundarios"></div>
+
+    <!-- Formulario para agregar un secundario nuevo -->
+    <form id="form-secundario" class="form-agregar">
+      <input type="text" id="nombre-secundario" placeholder="Nuevo ejercicio" required>
+      <button type="submit">Agregar</button>
+    </form>
+  </main>
+
+  <!-- Scripts: almacen.js primero porque dia.js lo usa -->
+  <script src="js/almacen.js"></script>
+  <script src="js/dia.js"></script>
+</body>
+</html>

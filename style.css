@@ -1,0 +1,434 @@
+/* Variables: valores que definimos una vez y reusamos en todo el archivo.
+   Si querés cambiar el color de acento, lo tocás acá y cambia en toda la página */
+:root {
+  --fondo: #121212;        /* gris casi negro, fondo de la página */
+  --tarjeta: #1e1e1e;      /* gris un poco más claro, para las tarjetas */
+  --texto: #ffffff;        /* texto principal */
+  --texto-suave: #a0a0a0;  /* texto secundario, menos llamativo */
+  --acento: #ff7a1a;       /* naranja */
+}
+
+/* El * aplica a TODOS los elementos. Quitamos márgenes y espacios por defecto del
+   navegador, y box-sizing hace que el padding no agrande el ancho de las cajas */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Estilo general de la página */
+body {
+  background: var(--fondo);  /* var(...) usa una de las variables de arriba */
+  color: var(--texto);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif; /* la fuente nativa de cada dispositivo */
+  min-height: 100vh;         /* como mínimo, ocupa todo el alto de la pantalla */
+}
+
+/* Espacio alrededor del título (arriba, lados, abajo) */
+.encabezado {
+  padding: 32px 20px 16px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.encabezado h1 {
+  font-size: 1.8rem;
+}
+
+/* Contenedor principal: limitamos el ancho para que en la compu no se estire
+   demasiado, y margin: 0 auto lo centra */
+main {
+  padding: 0 20px 32px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Contenedor de las tarjetas. "grid" las ordena en una columna, y gap
+   deja 16px de espacio entre una y otra */
+.tarjetas {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+/* Cada tarjeta. "flex" pone el ícono y el texto uno al lado del otro */
+.tarjeta {
+  display: flex;
+  align-items: center;       /* centra verticalmente ícono y texto */
+  gap: 16px;
+  background: var(--tarjeta);
+  border: 2px solid transparent; /* borde invisible: así al aparecer el naranja la tarjeta no "salta" */
+  border-radius: 16px;       /* esquinas redondeadas */
+  padding: 24px 20px;
+  color: inherit;            /* hereda el color del body (los links vienen azules por defecto) */
+  text-decoration: none;     /* saca el subrayado del link */
+  transition: border-color 0.15s, transform 0.15s; /* anima el cambio en 0.15 segundos */
+}
+
+/* Cuando pasás el mouse (hover) o tocás con el dedo (active) */
+.tarjeta:hover,
+.tarjeta:active {
+  border-color: var(--acento);  /* el borde se vuelve naranja */
+  transform: scale(0.98);       /* la tarjeta se achica un poquito, efecto de "apretado" */
+}
+
+.tarjeta-icono {
+  font-size: 2.4rem;
+}
+
+.tarjeta-nombre {
+  font-size: 1.3rem;
+  font-weight: 600;          /* semi-negrita */
+}
+
+/* Nombre del ejercicio principal, debajo del nombre del día */
+.tarjeta-principal {
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+/* El botón de progreso. Es un link <a> con estilo de botón */
+.boton-progreso {
+  display: block;            /* ocupa todo el ancho disponible */
+  text-align: center;
+  background: var(--acento);
+  color: #121212;            /* texto oscuro sobre naranja, se lee mejor */
+  font-weight: 700;
+  text-decoration: none;
+  padding: 16px;
+  border-radius: 12px;
+}
+
+/* ---------- Pantalla del día (dia.html) ---------- */
+
+/* Link "← Volver" arriba del título */
+.volver {
+  display: inline-block;
+  color: var(--texto-suave);
+  text-decoration: none;
+  margin-bottom: 12px;
+}
+
+/* Títulos de sección: "Principal" y "Secundarios" */
+.seccion-titulo {
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+  text-transform: uppercase;   /* pasa el texto a mayúsculas */
+  letter-spacing: 0.08em;      /* separa un poco las letras */
+  margin: 24px 0 12px;
+}
+
+/* Cada fila de ejercicio: el link ocupa todo el espacio y el botón de borrar queda a la derecha */
+.fila {
+  display: flex;
+  align-items: center;
+  background: var(--tarjeta);
+  border: 2px solid transparent;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  transition: border-color 0.15s;
+}
+
+.fila:hover {
+  border-color: var(--acento);
+}
+
+/* El ejercicio principal se distingue con el borde naranja siempre visible */
+.fila.principal {
+  border-color: var(--acento);
+}
+
+/* El link ocupa todo el ancho de la fila, así es fácil de tocar con el dedo */
+.fila-enlace {
+  flex: 1;                     /* se estira para llenar el espacio libre */
+  padding: 18px 16px;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Texto chico debajo del nombre, ej: "Top set + back off" */
+.fila-tipo {
+  display: block;
+  color: var(--texto-suave);
+  font-size: 0.8rem;
+  margin-top: 4px;
+}
+
+/* Botón ✕ para quitar un secundario */
+.boton-quitar {
+  background: none;
+  border: none;
+  color: var(--texto-suave);
+  font-size: 1.2rem;
+  padding: 18px 16px;
+  cursor: pointer;
+}
+
+.boton-quitar:hover {
+  color: var(--acento);
+}
+
+/* Mensaje cuando todavía no hay secundarios */
+.vacio {
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+
+/* Formulario para agregar un secundario: input y botón en la misma línea */
+.form-agregar {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.form-agregar input {
+  flex: 1;
+  background: var(--tarjeta);
+  border: 2px solid transparent;
+  border-radius: 12px;
+  color: var(--texto);
+  font-size: 1rem;
+  padding: 14px 16px;
+}
+
+/* Cuando hacés clic en el input se marca con naranja */
+.form-agregar input:focus {
+  outline: none;
+  border-color: var(--acento);
+}
+
+.form-agregar button {
+  background: var(--acento);
+  border: none;
+  border-radius: 12px;
+  color: #121212;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 0 20px;
+  cursor: pointer;
+}
+
+/* ---------- Pantalla del ejercicio (ejercicio.html) ---------- */
+
+/* Texto chico debajo del título: el tipo de ejercicio */
+.subtitulo {
+  color: var(--texto-suave);
+  margin-top: 4px;
+}
+
+/* Tarjeta que muestra un entrenamiento guardado (se usa en "Última vez" y en el historial) */
+.registro {
+  background: var(--tarjeta);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 10px;
+}
+
+/* Parte de arriba de la tarjeta: fecha a la izquierda, botón de borrar a la derecha */
+.registro-cabecera {
+  display: flex;
+  justify-content: space-between;  /* empuja un elemento a cada punta */
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+/* Reutilizamos .boton-quitar, pero acá lo achicamos porque la cabecera es más finita */
+.registro-cabecera .boton-quitar {
+  padding: 0 4px;
+}
+
+.registro-fecha {
+  font-weight: 600;
+}
+
+/* Cada línea de la tarjeta: una serie, o el total del EMOM */
+.registro-linea {
+  padding: 3px 0;
+}
+
+/* La top set se resalta en naranja */
+.registro-linea.destacada {
+  color: var(--acento);
+  font-weight: 600;
+}
+
+/* La nota va en gris y cursiva para diferenciarla de los números */
+.registro-nota {
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  font-style: italic;
+  margin-top: 8px;
+}
+
+/* Cada serie del formulario: nombre, peso, repeticiones, top set y botón de quitar, en una línea */
+.fila-serie {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.serie-numero {
+  width: 56px;                    /* ancho fijo para que los inputs queden alineados */
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+/* El botón ✕ de las series no necesita el padding grande que tiene en la pantalla del día */
+.fila-serie .boton-quitar {
+  padding: 8px;
+}
+
+/* Etiqueta "Top" con el círculo para marcar la top set */
+.top-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+/* accent-color pinta el círculo marcado con el color de la página */
+.top-label input {
+  accent-color: var(--acento);
+}
+
+/* Estilo de los campos numéricos (series y EMOM) */
+.form-registro input[type="number"] {
+  flex: 1;                        /* en las series, peso y reps se reparten el espacio */
+  width: 100%;
+  min-width: 0;                   /* sin esto, en pantallas chicas el input se negaba a achicarse */
+  background: var(--tarjeta);
+  border: 2px solid transparent;
+  border-radius: 12px;
+  color: var(--texto);
+  font-size: 1rem;
+  padding: 12px;
+}
+
+.form-registro input[type="number"]:focus,
+.form-registro textarea:focus {
+  outline: none;
+  border-color: var(--acento);
+}
+
+/* EMOM: los minutos se acomodan en dos columnas */
+.emom-grilla {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);   /* dos columnas del mismo ancho */
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.emom-celda {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.emom-celda span {
+  width: 48px;
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+}
+
+/* Total del EMOM, se actualiza mientras cargás */
+.emom-total {
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.emom-total span {
+  color: var(--acento);
+}
+
+/* Botón "+ Agregar serie": borde punteado para que no compita con el de guardar */
+.boton-secundario {
+  width: 100%;
+  background: none;
+  border: 2px dashed var(--texto-suave);
+  border-radius: 12px;
+  color: var(--texto-suave);
+  font-size: 1rem;
+  padding: 12px;
+  margin-bottom: 16px;
+  cursor: pointer;
+}
+
+.boton-secundario:hover {
+  border-color: var(--acento);
+  color: var(--acento);
+}
+
+/* Campo de notas */
+.form-registro textarea {
+  width: 100%;
+  background: var(--tarjeta);
+  border: 2px solid transparent;
+  border-radius: 12px;
+  color: var(--texto);
+  font-family: inherit;           /* los textarea no heredan la fuente solos */
+  font-size: 1rem;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  resize: vertical;               /* solo se puede estirar hacia abajo */
+}
+
+/* Botón principal de guardar */
+.boton-guardar {
+  width: 100%;
+  background: var(--acento);
+  border: none;
+  border-radius: 12px;
+  color: #121212;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 16px;
+  cursor: pointer;
+}
+
+/* ---------- Pantalla de progreso (progreso.html) ---------- */
+
+/* Tarjeta que contiene el gráfico de un ejercicio */
+.grafico-seccion {
+  background: var(--tarjeta);
+  border-radius: 16px;
+  padding: 20px 16px;
+  margin-bottom: 20px;
+}
+
+.grafico-seccion h2 {
+  font-size: 1.2rem;
+}
+
+/* Texto chico debajo del nombre: qué se está midiendo */
+.grafico-detalle {
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+  margin: 4px 0 14px;
+}
+
+/* Etiqueta que indica la tendencia (progresando, estancado o bajando) */
+.tendencia {
+  display: inline-block;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  margin-bottom: 16px;
+}
+
+/* Una clase por cada estado, con su color */
+.tendencia.sube   { background: #1f3d2a; color: #6fdc8c; }
+.tendencia.igual  { background: #333333; color: #cccccc; }
+.tendencia.baja   { background: #442222; color: #ff8a80; }
+
+/* Caja con alto fijo donde se dibuja el gráfico.
+   Chart.js necesita que el contenedor tenga alto definido y position: relative
+   para poder adaptarse al ancho del celular */
+.grafico-caja {
+  position: relative;
+  height: 260px;
+}
