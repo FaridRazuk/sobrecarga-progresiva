@@ -108,7 +108,14 @@ const Almacen = {
   getRegistros(diaId, ejercicioId) {
     return this.leerDatos().registros
       .filter((r) => r.diaId === diaId && r.ejercicioId === ejercicioId)  // solo los de este ejercicio
-      .sort((a, b) => b.creado - a.creado);   // orden descendente por momento de creación
+      .sort((a, b) => {
+        // Primero ordena por la fecha del entrenamiento, del más nuevo al más viejo.
+        // Las fechas "2026-12-16" se pueden comparar como texto porque van de año a día.
+        if (a.fecha !== b.fecha) return b.fecha.localeCompare(a.fecha);
+        
+        // Si dos entrenamientos tienen la misma fecha, desempata por el momento en que se guardaron
+        return b.creado - a.creado;
+      });
   },
 
   // Guarda un entrenamiento nuevo.

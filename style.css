@@ -26,13 +26,19 @@ body {
 
 /* Espacio alrededor del título (arriba, lados, abajo) */
 .encabezado {
-  padding: 32px 20px 16px;
+  padding: 32px 20px;
   max-width: 600px;
   margin: 0 auto;
 }
 
 .encabezado h1 {
   font-size: 1.8rem;
+}
+
+/* Centra el texto del título. Solo se usa en el inicio (index.html);
+   en las otras pantallas el título sigue alineado a la izquierda */
+.encabezado-centrado {
+  text-align: center;   /* centra el texto dentro del ancho del encabezado, que es el mismo de las tarjetas */
 }
 
 /* Contenedor principal: limitamos el ancho para que en la compu no se estire
@@ -102,12 +108,26 @@ main {
 
 /* ---------- Pantalla del día (dia.html) ---------- */
 
-/* Link "← Volver" arriba del título */
+/* Botón "← Volver" arriba del título.
+   Más grande que un link común y con borde visible, para que se note que se puede tocar */
 .volver {
   display: inline-block;
-  color: var(--texto-suave);
+  background: var(--tarjeta);     /* fondo gris oscuro, igual que las tarjetas */
+  color: var(--texto);            /* texto blanco para que resalte sobre el fondo */
+  font-size: 1.05rem;             /* un poco más grande que el texto normal */
+  font-weight: 600;
   text-decoration: none;
-  margin-bottom: 12px;
+  padding: 12px 18px;             /* el padding agranda el área que se puede tocar con el dedo */
+  border: 2px solid #3a3a3a;      /* borde gris claro: es lo que lo hace parecer un botón */
+  border-radius: 12px;
+  margin-bottom: 16px;
+  transition: border-color 0.15s;
+}
+
+/* Al tocarlo (o pasar el mouse) el borde se vuelve naranja */
+.volver:hover,
+.volver:active {
+  border-color: var(--acento);
 }
 
 /* Títulos de sección: "Principal" y "Secundarios" */
@@ -124,18 +144,13 @@ main {
   display: flex;
   align-items: center;
   background: var(--tarjeta);
-  border: 2px solid transparent;
+  border: 2px solid var(--texto-suave);   /* borde clarito siempre visible en todas las filas */
   border-radius: 12px;
   margin-bottom: 10px;
   transition: border-color 0.15s;
 }
 
 .fila:hover {
-  border-color: var(--acento);
-}
-
-/* El ejercicio principal se distingue con el borde naranja siempre visible */
-.fila.principal {
   border-color: var(--acento);
 }
 
@@ -296,7 +311,8 @@ main {
 }
 
 /* Estilo de los campos numéricos (series y EMOM) */
-.form-registro input[type="number"] {
+.form-registro input[type="number"],
+.form-registro input.in-peso {
   flex: 1;                        /* en las series, peso y reps se reparten el espacio */
   width: 100%;
   min-width: 0;                   /* sin esto, en pantallas chicas el input se negaba a achicarse */
@@ -309,6 +325,7 @@ main {
 }
 
 .form-registro input[type="number"]:focus,
+.form-registro input.in-peso:focus,
 .form-registro textarea:focus {
   outline: none;
   border-color: var(--acento);
@@ -431,4 +448,73 @@ main {
 .grafico-caja {
   position: relative;
   height: 260px;
+}
+
+/* Campo de fecha del formulario: etiqueta a la izquierda y calendario a la derecha */
+.campo-fecha {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.campo-fecha span {
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+.campo-fecha input {
+  flex: 1;
+  min-width: 0;
+  background: var(--tarjeta);
+  border: 2px solid transparent;
+  border-radius: 12px;
+  color: var(--texto);
+  font-family: inherit;       /* los inputs no heredan la fuente solos */
+  font-size: 1rem;
+  padding: 12px;
+  color-scheme: dark;         /* el calendario del navegador se muestra en modo oscuro */
+}
+
+.campo-fecha input:focus {
+  outline: none;
+  border-color: var(--acento);
+}
+
+/* ---------- Pantalla de carga (index.html) ---------- */
+
+/* Cubre toda la pantalla con fondo naranja y centra el nombre de la app */
+.pantalla-carga {
+  position: fixed;               /* queda fija sobre todo lo demás */
+  inset: 0;                      /* atajo de top, right, bottom y left en 0: ocupa toda la pantalla */
+  z-index: 1000;                 /* número alto para que quede por encima de todo */
+  display: flex;
+  align-items: center;           /* centra verticalmente */
+  justify-content: center;       /* centra horizontalmente */
+  background: var(--acento);
+  transition: opacity 0.4s;      /* al ocultarse, se desvanece en 0.4 segundos */
+}
+
+.pantalla-carga-nombre {
+  font-family: "Black Ops One", Impact, sans-serif;  /* si la fuente no carga, usa Impact y después cualquier sans-serif */
+  font-size: 6rem;             /* Black Ops One es más ancha que Bebas Neue, así que bajamos el tamaño para que entre bien en el celu */
+  font-weight: 400;              /* Bebas Neue ya es gruesa de por sí: forzar negrita la deformaría */
+  line-height: 0.9;              /* acerca una línea a la otra, para que "GYM" y "APP" se vean como un bloque */
+  letter-spacing: 0.08em;        /* separa un poco las letras */
+  padding-left: 0.08em;          /* compensa el espacio que letter-spacing deja a la derecha, para que quede centrado */
+  text-transform: uppercase;     /* muestra todo en mayúscula, aunque en el HTML esté escrito normal */
+  text-align: center;            /* centra las dos líneas entre sí */
+  color: #000000;                /* negro */
+}
+
+/* Clase que agrega inicio.js a los 2 segundos: la vuelve transparente.
+   pointer-events: none evita que bloquee los toques mientras se desvanece */
+.pantalla-carga.oculta {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Si ya se mostró en esta sesión, ni aparece (la clase sin-splash la pone el script del head) */
+.sin-splash .pantalla-carga {
+  display: none;
 }

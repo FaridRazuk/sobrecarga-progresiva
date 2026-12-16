@@ -22,6 +22,11 @@
     <!-- Formulario de hoy: ejercicio.js arma los campos según el tipo de ejercicio -->
     <h2 class="seccion-titulo">Hoy</h2>
     <form id="form-registro" class="form-registro">
+      <!-- Fecha del entrenamiento: arranca en hoy, pero se puede cambiar -->
+      <label class="campo-fecha">
+        <span>Fecha</span>
+        <input type="date" id="fecha" required>
+      </label>
       <div id="campos"></div>
       <button type="button" id="boton-serie" class="boton-secundario">+ Agregar serie</button>
       <textarea id="nota" rows="3" placeholder="Notas (dolor, técnica, sensaciones...)"></textarea>

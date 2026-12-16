@@ -5,10 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mi Rutina</title>
   <link rel="stylesheet" href="style.css">
+ 
+  <!-- Fuente Black Ops One (Google Fonts), usada en la pantalla de carga -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&display=block" rel="stylesheet">
+  <!-- Si la pantalla de carga ya se mostró en esta sesión, se oculta desde el principio para que no parpadee -->
+  <script>
+    if (sessionStorage.getItem("splash_visto")) {
+      document.documentElement.classList.add("sin-splash");
+    }
+  </script>
 </head>
 <body>
-  <!-- Título de la pantalla -->
-  <header class="encabezado">
+  <!-- Pantalla de carga: fondo naranja con el nombre de la app. inicio.js la oculta a los 2 segundos -->
+  <div id="pantalla-carga" class="pantalla-carga">
+    <div class="pantalla-carga-nombre">Gym<br>App</div>
+  </div>
+
+   <!-- Título de la pantalla, centrado sobre las tarjetas -->
+  <header class="encabezado encabezado-centrado">
     <h1>¿Qué toca hoy?</h1>
   </header>
 

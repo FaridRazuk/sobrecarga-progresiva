@@ -34,3 +34,23 @@ dias.forEach((dia) => {
   // Recién acá la tarjeta se agrega a la página, dentro del contenedor
   contenedor.appendChild(tarjeta);
 });
+
+// ---------- Pantalla de carga ----------
+
+const pantallaCarga = document.getElementById("pantalla-carga");
+
+// sessionStorage guarda datos solo mientras la pestaña o la app siguen abiertas.
+// Si no hay marca, es la primera vez que se abre la app en esta sesión.
+if (!sessionStorage.getItem("splash_visto")) {
+
+  // Dejamos la marca ya mismo, así no vuelve a aparecer al navegar entre pantallas
+  sessionStorage.setItem("splash_visto", "1");
+
+  // A los 2 segundos (2000 milisegundos) arranca el desvanecimiento
+  setTimeout(() => {
+    pantallaCarga.classList.add("oculta");
+
+    // Cuando termina el desvanecimiento (0.4 segundos), sacamos la pantalla del todo
+    setTimeout(() => pantallaCarga.remove(), 500);
+  }, 1000);
+}

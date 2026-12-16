@@ -37,6 +37,7 @@ const formulario = document.getElementById("form-registro");
 const contenedorCampos = document.getElementById("campos");
 const botonSerie = document.getElementById("boton-serie");
 const inputNota = document.getElementById("nota");
+const inputFecha = document.getElementById("fecha");
 
 // ---------- Funciones auxiliares ----------
 
@@ -55,6 +56,13 @@ function fechaDeHoy() {
 function formatearFecha(fechaIso) {
   const [anio, mes, diaDelMes] = fechaIso.split("-");  // separa el texto en tres partes
   return `${diaDelMes}/${mes}/${anio}`;
+}
+
+// Convierte lo que escribiste en el campo de peso a un número.
+// Acepta coma o punto: "82,5" y "82.5" dan el mismo resultado (82.5).
+// JavaScript solo entiende el punto como separador decimal, por eso cambiamos la coma por un punto.
+function leerNumero(texto) {
+  return Number(texto.replace(",", "."));
 }
 
 // ---------- Formulario: series (top set y normal) ----------
@@ -84,7 +92,7 @@ function crearFilaSerie() {
   // "required" hace que el navegador no deje guardar si falta un peso o unas repeticiones.
   fila.innerHTML = `
     <span class="serie-numero"></span>
-    <input type="number" class="in-peso" placeholder="kg" min="0" step="any" inputmode="decimal" required>
+    <input type="text" class="in-peso" placeholder="kg" inputmode="decimal" pattern="[0-9]+([.,][0-9]+)?" required>
     <input type="number" class="in-reps" placeholder="reps" min="1" step="1" inputmode="numeric" required>
     ${ejercicio.tipo === "topset" ? '<label class="top-label"><input type="radio" name="top"> Top</label>' : ""}
     <button type="button" class="boton-quitar">✕</button>
@@ -239,7 +247,7 @@ formulario.addEventListener("submit", (evento) => {
     diaId,
     ejercicioId,
     tipo: ejercicio.tipo,
-    fecha: fechaDeHoy(),
+    fecha: inputFecha.value,
     nota: inputNota.value.trim()
   };
 
@@ -257,7 +265,7 @@ formulario.addEventListener("submit", (evento) => {
     // Una serie por cada fila del formulario
     registro.series = Array.from(contenedorCampos.querySelectorAll(".fila-serie"))
       .map((fila) => ({
-        peso: Number(fila.querySelector(".in-peso").value),
+        peso: leerNumero(fila.querySelector(".in-peso").value),
         reps: Number(fila.querySelector(".in-reps").value),
         // top es true solo si el ejercicio es top set y el radio de esa fila está marcado
         top: ejercicio.tipo === "topset" && fila.querySelector('input[name="top"]').checked
@@ -283,6 +291,12 @@ function iniciar() {
   titulo.textContent = ejercicio.nombre;
   subtitulo.textContent = NOMBRES_TIPO[ejercicio.tipo];
   enlaceVolver.href = `dia.html?dia=${diaId}`;
+
+  // El campo de fecha arranca en hoy. El navegador muestra el calendario para cambiarla.
+  inputFecha.value = fechaDeHoy();
+
+  // "max" impide elegir una fecha futura (no tiene sentido cargar un entrenamiento que no hiciste)
+  inputFecha.max = fechaDeHoy();
 
   if (ejercicio.tipo === "emom") {
     crearCamposEmom();
